@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTO Token DApp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🪙 MTO Token</h1>
+      <button id="connectBtn" class="btn-primary">지갑 연결</button>
+    </header>
+
+    <div id="walletInfo" class="card hidden">
+      <h2>내 지갑</h2>
+      <p><strong>주소:</strong> <span id="walletAddress"></span></p>
+      <p><strong>ETH:</strong> <span id="ethBalance"></span></p>
+      <p><strong>MTO:</strong> <span id="mtoBalance"></span></p>
+      <button id="addTokenBtn" class="btn-secondary">MetaMask에 토큰 추가</button>
+    </div>
+
+    <div id="transferSection" class="card hidden">
+      <h2>토큰 전송</h2>
+      <input id="toAddress" type="text" placeholder="받는 주소 (0x...)">
+      <input id="amount" type="number" placeholder="수량">
+      <button id="transferBtn" class="btn-primary">전송</button>
+      <div id="transferStatus"></div>
+    </div>
+
+    <div id="historySection" class="card">
+      <h2>최근 거래</h2>
+      <div id="transferHistory">로딩 중...</div>
+    </div>
+  </div>
+
+    <!-- ethers.js를 먼저 로드 -->
+  <script 
+    src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"
+    crossorigin="anonymous">
+  </script>
+
+  <!-- ethers 로드 후 app.js 실행 -->
+  <script>
+    // ethers 로드 확인
+    if (typeof ethers === 'undefined') {
+      alert('ethers.js 로드 실패! 인터넷 연결을 확인하세요.');
+    }
+  </script>
+  
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+
+</body>
+</html>
